@@ -1,0 +1,107 @@
+{
+  "env": {
+    "cpu_per_node": 16,
+    "episode_jobs_n": 500,
+    "gpu_per_node": 4,
+    "max_defer": 5,
+    "max_retry": 3,
+    "nodes_per_cluster": 4,
+    "num_clusters": 3,
+    "ram_gib_per_node": 64
+  },
+  "evaluation": {
+    "deterministic_policy": true,
+    "epsilon_b": 1e-08,
+    "num_eval_seeds": 5,
+    "results_dir": "results",
+    "split_ratios": [
+      0.7,
+      0.15,
+      0.15
+    ]
+  },
+  "frag": {
+    "alpha_ema": 0.05,
+    "epsilon_f": 1e-08,
+    "epsilon_l": 1e-08,
+    "gpu_demands": [
+      1,
+      2,
+      4
+    ],
+    "l_scale": 1.0,
+    "l_scale_origin": "placeholder_unit_test",
+    "lambda_queue": 1.0,
+    "p_init": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "w": 0.2
+  },
+  "name": "v1_default",
+  "reward": {
+    "b": 2.0,
+    "beta": 0.05,
+    "gamma_global": 0.97,
+    "gamma_job": 1.0,
+    "lambda_m": 0.5,
+    "rho": 0.5,
+    "rho_m": 0.5,
+    "values_signed_off": false
+  },
+  "seeds": {
+    "baseline_seed": 3,
+    "network_seed": 1,
+    "policy_seed": 2,
+    "workload_seed": 0
+  },
+  "training": {
+    "actor_lr": 0.0003,
+    "checkpoint_dir": "checkpoints",
+    "critic_lr": 0.001,
+    "device": "cpu",
+    "entropy_coef": 0.01,
+    "grad_clip_norm": 0.5,
+    "hidden_dim": 64,
+    "n_step_horizon": 16,
+    "node_embed_dim": 32,
+    "num_episodes": 300,
+    "rollout_macro_batch": 128,
+    "shadow_action_mode": "sample",
+    "value_coef": 0.5
+  },
+  "workload": {
+    "cpu_choices": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "default_offered_load": 0.65,
+    "gpu_demand_probs": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "gpu_demands": [
+      1,
+      2,
+      4
+    ],
+    "offered_load_levels": [
+      0.4,
+      0.65,
+      0.85
+    ],
+    "philly_use_trace_duration": true,
+    "ram_gib_choices": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "synthetic_duration_seconds": 3.0,
+    "trace_time_scale": 1.0
+  }
+}
