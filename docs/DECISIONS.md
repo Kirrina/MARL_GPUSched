@@ -30,3 +30,11 @@ Khi có mâu thuẫn, thứ tự ưu tiên là: spec > file này > CHANGELOG > c
 | O2 | Việc chia theo 7 cụm tuần tự (Cụm 0–6), task tự nhận, không cố định người theo luồng A/B. Ranh giới import Environment/Learning vẫn giữ vì lý do kiến trúc |
 | O3 | Hợp đồng 1.1.0: sentinel C\* = 0; validator kiểm MASK02/03/visited; percentile chung; chốt chặn L_scale và hệ số reward trước khi train thật |
 | O4 | V1 chỉ dùng một environment. Parallel env / trộn episode (R5) thuộc V2+ |
+
+## Quyết định T0.1 — 02/12/2026
+
+- **C0** — Mặc định 3 cluster × 4 node × 4 GPU, mỗi node có 16 CPU và 64 GiB RAM. Yêu cầu K ≥ 2.
+- **C1** — Giữ schema workload và sáu nhãn sub-seed hiện có.
+- **C2** — Giữ layout và chuẩn hóa observation. Cluster không có node hợp lệ dùng `c_star=0`, `v_eligible=0`. Cluster Actor xuất logits theo thứ tự `[M ALLOCATE | K FORWARD]`. Action sai mask trả `INVALID`, giữ nguyên state và runner báo `InvalidActionError`.
+- **C3** — Ghi `n_g`, `n_blocked` và `cpu_ram_blocked_ratio` ở cả `DEFER` và `SELECT_CLUSTER`. Khi `n_g=0`, ratio là `None`.
+- **Phân vị** — V1 dùng nearest-rank 95% cho Q95 của |ΔL| khi calibrate `L_scale` và P95 thời gian chờ. Khi bắt đầu V2, xem lại và quyết định có đổi cách tính hay không.
