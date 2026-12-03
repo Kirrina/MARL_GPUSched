@@ -6,8 +6,18 @@ from __future__ import annotations
 
 from typing import List, Tuple
 
+from ..contracts.seeds import make_rng
 from ..contracts.config import WorkloadConfig
 
 
 def sample_cpu_ram(wl: WorkloadConfig, n: int, seed: int) -> List[Tuple[int, int]]:
-    raise NotImplementedError("TODO(C1) T1.3")
+    cpu_rng = make_rng(seed, "cpu")
+    ram_rng = make_rng(seed, "ram")
+
+    samples: List[Tuple[int, int]] = []
+    for _ in range(n):
+        cpu = cpu_rng.choice(wl.cpu_choices)
+        ram = ram_rng.choice(wl.ram_gib_choices)
+        samples.append((cpu, ram))
+
+    return samples

@@ -16,14 +16,14 @@ Kiểm tra nhanh: `python -m gpusched status`.
 
 | Task | Nội dung | Ước lượng | Người làm | Người review | Trạng thái | PR / ghi chú |
 |---|---|---|---|---|---|---|
-| T0.1 | Ký hợp đồng C0–C3 | 1 | Cả nhóm | — | Chờ | |
+| T0.1 | Ký hợp đồng C0–C3 | 1 | Cả nhóm | — | xong | |
 | T0.2 | Golden F1–F6 | 1.5 | Thành viên 1 | Thành viên 2 | Chờ | |
-| T0.3 | FakeEnvironment | 1.5 | Thành viên 2 | Thành viên 1 | Chờ | |
-| T0.4 | FakeEventLog | 0.5 | Thành viên 1 | Thành viên 2 | Chờ | |
-| T1.1 | sim/models.py | 3 | Thành viên 1 | Thành viên 2 | Chờ | |
-| T1.2 | sim/events.py | 2 | Thành viên 1 | Thành viên 2 | Chờ | |
-| T1.3 | workload synthetic + CLI | 3 | Thành viên 2 | Thành viên 1 | Chờ | |
-| T1.4 | learning/rewards.py | 1 | Thành viên 2 | Thành viên 1 | Chờ | |
+| T0.3 | FakeEnvironment | 1.5 | Thành viên 2 | Thành viên 1 | xong | |
+| T0.4 | FakeEventLog | 0.5 | Thành viên 1 | Thành viên 2 | xong | |
+| T1.1 | sim/models.py | 3 | Thành viên 1 | Thành viên 2 | xong | |
+| T1.2 | sim/events.py | 2 | Thành viên 1 | Thành viên 2 | xong | |
+| T1.3 | workload synthetic + CLI | 3 | Thành viên 2 | Thành viên 1 | xong | |
+| T1.4 | learning/rewards.py | 1 | Thành viên 2 | Thành viên 1 | xong | |
 | T2.1 | sim/cost.py | 3 | Thành viên 1 | Thành viên 2 | Chờ | |
 | T2.2 | sim/observations.py | 2 | Thành viên 1 | Thành viên 2 | Chờ | |
 | T2.3 | sim/queue.py | 3 | Thành viên 1 | Thành viên 2 | Chờ | |
