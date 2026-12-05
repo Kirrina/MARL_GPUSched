@@ -1,0 +1,15 @@
+{
+  "_doc": "F3 - Cả bốn node của cluster 0 đã kín GPU. Các cluster khác trống nên job vẫn qua Gate toàn hệ thống.",
+  "checked_by": "Người dùng, đã đối chiếu bản tính tay trong chat",
+  "cluster": 0,
+  "gpu_free": [0, 0, 0, 0],
+  "job": {"gpu": 2, "cpu": 4, "ram": 16},
+  "hand_calc": {
+    "histogram_and_load": "Cả bốn node thuộc h0 nên h0 = 1. Cluster dùng hết 16 GPU nên u = 1. F(0) = 0 trên mọi node, suy ra F_norm = 0.",
+    "eligibility": "Mỗi node chỉ còn 0 GPU trong khi job cần 2 GPU. Tỷ lệ node hợp lệ và cờ v_eligible đều bằng 0, C* dùng sentinel 0.0."
+  },
+  "expected": {
+    "eligible_nodes": [false, false, false, false],
+    "cluster_stats": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+  }
+}

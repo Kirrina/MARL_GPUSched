@@ -26,17 +26,17 @@ Learning làm việc ngay mà không phải chờ simulator.
 
 ## T0.2 — 6 golden fixtures F1–F6 (~1.5 ngày)
 
-**File:** `tests/contracts/golden/f1_*.json` … `f6_*.json`, `tests/contracts/test_golden_observations.py`.
+Fixture F1 nằm trong `tests/contracts/golden/s01_*.json`. F2–F6 dùng các file `f2_*.json` đến `f6_*.json` trong cùng thư mục. Test nằm ở `tests/contracts/test_golden_observations.py`.
 **Cẩm nang:** mục 5.1, Phụ lục B.
 
-| Fixture | Trạng thái | Phải ghi giá trị tính tay |
+| Fixture | Trạng thái | Giá trị tính tay |
 |---|---|---|
-| F1 | Cluster trống, job 2/4/16 | `cluster_stats` (h4 = 1), `eligible_nodes`, C\* |
-| F2 | Một cluster có GPU free `[4,2,2,0]` | h0..h4 = (1,0,2,0,1)/4, u, F_norm, B4 = 0.5 |
-| F3 | Một cluster không có node hợp lệ | C\* = 0 (`C_STAR_SENTINEL`), `v_eligible` = 0, `n_eligible_frac` = 0 |
-| F4 | Đang ở Forward lần 2 | `visited_flags`, `q_j` = 1, `forward_mask` toàn False (K=3) |
-| F5 | Queue rỗng | p̃ = p |
-| F6 | p̃ = (0.2, 0.3, 0.5) | ΔF: 1 GPU vào node trống = +1.5; 2 GPU vào node còn 2 = −1.0; 4 GPU vào node trống = 0 |
+| F1 | Hệ thống trống, job 2 GPU / 4 CPU / 16 GiB | `h4 = 1`, mọi node hợp lệ, `C* = 769/1440 ≈ 0.5340277778` |
+| F2 | Cluster 0 còn `[4, 2, 2, 0]` GPU, p̃ đều | Histogram `[0.25, 0, 0.5, 0, 0.25]`, `u = 1/2`, `F_norm = 1/3`, `B4 ≈ 1/2` |
+| F3 | Cluster 0 kín GPU, các cluster khác trống | `eligible_nodes[0] = [False, False, False, False]`, `n_eligible_frac = 0`, `C* = 0.0`, `v_eligible = 0` |
+| F4 | Sau hai lần Forward theo đường `0 → 1 → 2`, hệ thống còn trống | `visited_flags = [1, 1, 1]`, `q_j = 1`, `forward_mask = [False, False, False]`, `alloc_mask = [True, True, True, True]` |
+| F5 | Queue rỗng với `p = (0.2, 0.3, 0.5)` | `p̃ = (0.2, 0.3, 0.5)` |
+| F6 | `p̃ = (0.2, 0.3, 0.5)`, ba ca còn GPU `4 → 3`, `2 → 0`, `4 → 0` | `F_max = 1.5`. Các giá trị `ΔF` lần lượt là `+1.5`, `−1.0`, `0`. Sau chuẩn hóa được `+1`, `−2/3`, `0`. |
 
 **Việc phải làm**
 - Mỗi JSON có `_doc` mô tả trạng thái, `hand_calc` (các bước tính) và `expected` (theo mẫu `s01_*.json`).
@@ -44,7 +44,7 @@ Learning làm việc ngay mà không phải chờ simulator.
   rồi so với `expected` và chạy `check_decision_point`.
 - Người **không** viết fixture phải tự tính lại bằng tay rồi ký vào `_doc` ("checked_by").
 
-**Xong khi:** bỏ skip `test_golden_f1_to_f6_hand_calculated`, test xanh, có `checked_by`.
+Hoàn tất khi cả sáu test golden chạy xanh và các fixture có xác nhận `checked_by`.
 Từ Cụm 2, `sim/observations.py` phải khớp các fixture này.
 
 ---

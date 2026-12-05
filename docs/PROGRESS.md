@@ -17,17 +17,17 @@ Kiểm tra nhanh: `python -m gpusched status`.
 | Task | Nội dung | Ước lượng | Người làm | Người review | Trạng thái | PR / ghi chú |
 |---|---|---|---|---|---|---|
 | T0.1 | Ký hợp đồng C0–C3 | 1 | Cả nhóm | — | xong | |
-| T0.2 | Golden F1–F6 | 1.5 | Thành viên 1 | Thành viên 2 | Chờ | |
+| T0.2 | Golden F1–F6 | 1.5 | Thành viên 1 | Thành viên 2 | Review | Đã lưu đủ 6 fixture và chạy test hợp đồng. Bản tính tay F2–F6 đã được đối chiếu. |
 | T0.3 | FakeEnvironment | 1.5 | Thành viên 2 | Thành viên 1 | xong | |
 | T0.4 | FakeEventLog | 0.5 | Thành viên 1 | Thành viên 2 | xong | |
 | T1.1 | sim/models.py | 3 | Thành viên 1 | Thành viên 2 | xong | |
 | T1.2 | sim/events.py | 2 | Thành viên 1 | Thành viên 2 | xong | |
 | T1.3 | workload synthetic + CLI | 3 | Thành viên 2 | Thành viên 1 | xong | |
 | T1.4 | learning/rewards.py | 1 | Thành viên 2 | Thành viên 1 | xong | |
-| T2.1 | sim/cost.py | 3 | Thành viên 1 | Thành viên 2 | Chờ | |
-| T2.2 | sim/observations.py | 2 | Thành viên 1 | Thành viên 2 | Chờ | |
-| T2.3 | sim/queue.py | 3 | Thành viên 1 | Thành viên 2 | Chờ | |
-| T2.4 | learning/networks.py + masking.py | 6 | Thành viên 2 | Thành viên 1 | Chờ | |
+| T2.1 | sim/cost.py | 3 | Thành viên 1 | Thành viên 2 | Review | TST07, TST08 và QD3 đã qua. |
+| T2.2 | sim/observations.py | 2 | Thành viên 1 | Thành viên 2 | Review | TST04 và đối chiếu golden F1–F6 trên simulator đã qua. |
+| T2.3 | sim/queue.py | 3 | Thành viên 1 | Thành viên 2 | Review | TST03 đơn vị, TST09, TST10 và TST11 đã qua. |
+| T2.4 | learning/networks.py + masking.py | 6 | Thành viên 2 | Thành viên 1 | Review | Hai ca TST15 đã qua trên CPU và CUDA. |
 | T3.1 | sim/attempt.py | 2 | Thành viên 1 | Thành viên 2 | Chờ | |
 | T3.2 | sim/simulator.py (vòng điều khiển) | 3 | Thành viên 1 | Thành viên 2 | Chờ | |
 | T3.3 | clone + fingerprint | 1.5 | Thành viên 1 | Thành viên 2 | Chờ | |

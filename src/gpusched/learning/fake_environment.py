@@ -1,12 +1,10 @@
 """Cum 0 - T0.3 | FakeEnvironment (mock phia Environment) | Cam nang: B2 "chay tren fake" | Test: tests/learning/test_fake_environment.py
 Cho phia Learning lam viec (Cum 1-3) khi simulator that chua co. Implement contracts.protocols.SimulatorAPI.
 
-TODO(C0):
-  [ ] Sinh chuoi MANAGEMENT -> CLUSTER* (co ca Forward forced/proactive) -> ALLOCATE dung state machine, dung RNG rieng.
-  [ ] DecisionPoint ngau nhien hoa tu contracts.examples nhung qua check_decision_point (eligible/visited/mask nhat quan,
-      co cluster khong eligible voi C* = C_STAR_SENTINEL).
-  [ ] PlacementResult nhat quan (forward_index, is_forced, placement_cost, initial/final cluster, job_id, attempt_id).
-  [ ] clone() / state_fingerprint() dung hop dong (check_clone_contract tra []). Mau: tests/contracts/fake_sim.py.
+RNG rieng tao cac DecisionPoint tu contracts.examples va bien doi eligibility.
+Moi job di qua Management, cac quyet dinh Cluster, roi Allocate. Co ca Forward bat buoc va chu dong.
+PlacementResult mang chi so Forward, cost, cluster dau/cuoi va ID cua job/attempt.
+Test kiem tra DecisionPoint, chuoi hanh dong va hop dong clone()/state_fingerprint().
 """
 
 
