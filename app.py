@@ -43,6 +43,9 @@ def has_r2():
         return False
 
 
+from botocore.config import Config
+from botocore.exceptions import ClientError
+
 @st.cache_data(show_spinner="Đang tải trace Philly...")
 def get_philly_jobs(relative_path):
     local_path = ROOT / relative_path
@@ -57,13 +60,22 @@ def get_philly_jobs(relative_path):
         aws_access_key_id=r2["access_key_id"],
         aws_secret_access_key=r2["secret_access_key"],
         region_name="auto",
+        config=Config(signature_version="s3v4"),
     )
+    key = local_path.name  # khớp 3 file ở gốc bucket gpu-scheduling-workloads
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / local_path.name
-        key = relative_path.lstrip("/").removeprefix("workloads/").lstrip("/")
-        client.download_file(r2["bucket"], key, str(path))
+        try:
+            client.download_file(r2["bucket"], key, str(path))
+        except ClientError as exc:
+            err = exc.response.get("Error", {})
+            raise RuntimeError(
+                f"R2 download failed: bucket={r2['bucket']!r}, key={key!r}, "
+                f"code={err.get('Code')}, message={err.get('Message')}"
+            ) from exc
         _, jobs = load_workload(path)
     return jobs
+
 
 def load_uploaded_jobs(uploaded_file, cfg):
     """Đọc workload JSON của dự án hoặc CSV theo mẫu và kiểm tra dữ liệu."""
