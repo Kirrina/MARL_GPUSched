@@ -12,15 +12,14 @@ from pathlib import Path
 from dataclasses import replace
 
 from ..contracts.config import ExperimentConfig
-from ..contracts.workload_file import WorkloadHeader, compute_content_hash, load_workload, save_workload
+from ..contracts.workload_file import  load_workload
 from ..contracts.runner import run_episode
 from ..contracts.event_log import EventLogWriter, InMemoryEventLog, NullEventLog
 from ..contracts import formulas
 from ..contracts.enums import EventType
-from ..learning.checkpoint import save_best_checkpoint, save_checkpoint, load_checkpoint
+from ..learning.checkpoint import  save_checkpoint, load_checkpoint
 from ..learning.trainer import A2CTrainer
 from ..sim.simulator import EventSimulator
-from ..workload.split import split_jobs_by_time
 from ..contracts.version import CONTRACT_VERSION
 from ..eval.evaluator import evaluate_run
 
@@ -762,7 +761,7 @@ def run_test_profile(cfg, trainer, profile, seed, seed_dir, index):
             sim,
             ArgmaxPolicy(cfg, trainer.policies),
         )
-        records = list(event_log.records)
+        #records = list(event_log.records)
 
     metadata = {
         "baseline": "marl_argmax",
