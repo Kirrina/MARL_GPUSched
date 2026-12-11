@@ -1,0 +1,144 @@
+{
+  "calibration": {
+    "clip_rate": 0.0040625,
+    "jobs_per_window": 2000,
+    "method": "random_valid_pooled_temporal_windows",
+    "n_samples": 32000,
+    "per_profile": {
+      "philly_homogeneous_gpu1": {
+        "clip_rate_at_new_scale": 0.0,
+        "n_samples": 8000,
+        "p95_abs_delta_l": 0.00607638888888889
+      },
+      "philly_homogeneous_gpu2": {
+        "clip_rate_at_new_scale": 0.005625,
+        "n_samples": 8000,
+        "p95_abs_delta_l": 0.0034722222222222225
+      },
+      "philly_homogeneous_gpu4": {
+        "clip_rate_at_new_scale": 0.006,
+        "n_samples": 8000,
+        "p95_abs_delta_l": 0.01388888888888889
+      },
+      "philly_mixed_train": {
+        "clip_rate_at_new_scale": 0.004625,
+        "n_samples": 8000,
+        "p95_abs_delta_l": 0.007812499999999995
+      }
+    },
+    "percentile": 0.95,
+    "seed": 3,
+    "windows_per_profile": 4,
+    "workload_hashes": {
+      "philly_homogeneous_gpu1": "faea4a996c4aafc576881e9cda139ff4e003a8c68c65e41d0899f8c9c742a30e",
+      "philly_homogeneous_gpu2": "7519285731de1c58061bc09039e1767ccba38c2dceb62f02be271f7789ed9a50",
+      "philly_homogeneous_gpu4": "ecd8ce03ae9d6215bfc4c037e1b2565644b1380a57e388514ef6863e24ede546",
+      "philly_mixed_train": "cd63115d4c2e2a5b8de0fea494403f2d36c8562de5fdfed90b54e43f37cd002e"
+    }
+  },
+  "env": {
+    "cpu_per_node": 16,
+    "episode_jobs_n": 500,
+    "gpu_per_node": 4,
+    "max_defer": 5,
+    "max_retry": 3,
+    "nodes_per_cluster": 4,
+    "num_clusters": 3,
+    "ram_gib_per_node": 64
+  },
+  "evaluation": {
+    "deterministic_policy": true,
+    "epsilon_b": 1e-08,
+    "num_eval_seeds": 5,
+    "results_dir": "results",
+    "split_ratios": [
+      0.7,
+      0.15,
+      0.15
+    ]
+  },
+  "frag": {
+    "alpha_ema": 0.05,
+    "epsilon_f": 1e-08,
+    "epsilon_l": 1e-08,
+    "gpu_demands": [
+      1,
+      2,
+      4
+    ],
+    "l_scale": 0.01388888888888889,
+    "l_scale_origin": "calibrated_random_valid",
+    "lambda_queue": 1.0,
+    "p_init": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "w": 0.2
+  },
+  "name": "v1_calibrated_philly",
+  "reward": {
+    "b": 2.0,
+    "beta": 0.05,
+    "gamma_global": 0.97,
+    "gamma_job": 1.0,
+    "lambda_m": 0.5,
+    "rho": 0.5,
+    "rho_m": 0.5,
+    "values_signed_off": true
+  },
+  "seeds": {
+    "baseline_seed": 3,
+    "network_seed": 1,
+    "policy_seed": 2,
+    "workload_seed": 0
+  },
+  "training": {
+    "actor_lr": 0.0003,
+    "checkpoint_dir": "checkpoints",
+    "critic_lr": 0.001,
+    "device": "cuda",
+    "entropy_coef": 0.01,
+    "grad_clip_norm": 0.5,
+    "hidden_dim": 64,
+    "n_step_horizon": 16,
+    "node_embed_dim": 32,
+    "num_episodes": 10,
+    "rollout_macro_batch": 128,
+    "shadow_action_mode": "sample",
+    "value_coef": 0.5
+  },
+  "workload": {
+    "cpu_choices": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "default_offered_load": 0.65,
+    "gpu_demand_probs": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "gpu_demands": [
+      1,
+      2,
+      4
+    ],
+    "offered_load_levels": [
+      0.4,
+      0.65,
+      0.85
+    ],
+    "philly_use_trace_duration": true,
+    "ram_gib_choices": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "synthetic_duration_seconds": 3.0,
+    "trace_time_scale": 1.0
+  }
+}

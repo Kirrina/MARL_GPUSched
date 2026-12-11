@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gpusched"
+version = "0.1.0"
+description = "MARL GPU Scheduling V1 - hierarchical A2C (Management + Shared Cluster) giam GPU fragmentation"
+requires-python = ">=3.10"
+dependencies = []            # contracts/ va phia Environment chi dung thu vien chuan
+
+[project.optional-dependencies]
+learning = ["torch>=2.1", "numpy>=1.24"]   # can tu Cum 2 (T2.4 networks)
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "--import-mode=importlib -rs"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F"]      # chi bat loi that su; khong ep style
+ignore = ["E501"]        # comment tieng Viet co dong dai

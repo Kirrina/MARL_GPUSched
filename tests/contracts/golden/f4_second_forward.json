@@ -1,0 +1,19 @@
+{
+  "_doc": "F4 - Sau SELECT_CLUSTER(0), job đi qua hai lần Forward theo đường 0 → 1 → 2. Cả ba cluster còn trống.",
+  "checked_by": "Người dùng, đã đối chiếu bản tính tay trong chat",
+  "forward_path": [0, 1, 2],
+  "job": {"gpu": 2, "cpu": 4, "ram": 16},
+  "hand_calc": {
+    "visited_flags": "Đã ghé cluster 0, 1 và 2.",
+    "q_j": "Hai lần Forward chia cho K - 1 = 2, kết quả bằng 1.",
+    "forward_mask": "Cả ba cluster đều đã ghé nên không còn đích Forward hợp lệ.",
+    "alloc_mask": "Bốn node trống của cluster 2 đều đủ GPU, CPU và RAM cho job."
+  },
+  "expected": {
+    "current_cluster": 2,
+    "visited_flags": [1, 1, 1],
+    "q_j": 1.0,
+    "forward_mask": [false, false, false],
+    "alloc_mask": [true, true, true, true]
+  }
+}

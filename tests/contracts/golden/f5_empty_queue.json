@@ -1,0 +1,12 @@
+{
+  "_doc": "F5 - Danh sách job khác đang chờ đã loại job hiện tại và rỗng. EMA hiện tại lệch theo nhu cầu (1, 2, 4).",
+  "checked_by": "Người dùng, đã đối chiếu bản tính tay trong chat",
+  "p": [0.2, 0.3, 0.5],
+  "queue_gpu_reqs": [],
+  "hand_calc": {
+    "p_tilde": "Queue rỗng nên p^Q vắng mặt. Lấy trực tiếp EMA hiện tại p = (0.2, 0.3, 0.5)."
+  },
+  "expected": {
+    "p_tilde": [0.2, 0.3, 0.5]
+  }
+}

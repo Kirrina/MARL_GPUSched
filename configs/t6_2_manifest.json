@@ -1,0 +1,56 @@
+{
+  "primary_test_profile": "philly_mixed",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "split_ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "stress_test_profile": "stress_mixed",
+  "test_profiles": [
+    {
+      "name": "philly_mixed",
+      "offered_load": 0.4,
+      "workload": "workloads/philly/t6_2/test_profiles/philly_load_040.json"
+    },
+    {
+      "name": "philly_mixed",
+      "offered_load": 0.65,
+      "workload": "workloads/philly/t6_2/test_profiles/philly_load_065.json"
+    },
+    {
+      "name": "philly_mixed",
+      "offered_load": 0.85,
+      "workload": "workloads/philly/t6_2/test_profiles/philly_load_085.json"
+    },
+    {
+      "name": "stress_mixed",
+      "offered_load": 0.85,
+      "workload": "workloads/philly/t6_2/test_profiles/stress_mixed_load_085.json"
+    }
+  ],
+  "training_profiles": [
+    {
+      "name": "philly_mixed_train",
+      "workload": "workloads/philly/t6_2/philly_train.json"
+    },
+    {
+      "name": "philly_homogeneous_gpu1",
+      "workload": "workloads/philly/t6_2/train_profiles/homogeneous_gpu1.json"
+    },
+    {
+      "name": "philly_homogeneous_gpu2",
+      "workload": "workloads/philly/t6_2/train_profiles/homogeneous_gpu2.json"
+    },
+    {
+      "name": "philly_homogeneous_gpu4",
+      "workload": "workloads/philly/t6_2/train_profiles/homogeneous_gpu4.json"
+    }
+  ]
+}
