@@ -3,8 +3,8 @@
 Hierarchical MARL (Management A2C + Shared Cluster A2C) giảm phân mảnh GPU trên hệ thống nhiều cluster.
 Đặc tả: [`docs/spec/MARL_GPU_Scheduling_Technical_Spec_V1.md`](docs/spec/MARL_GPU_Scheduling_Technical_Spec_V1.md).
 
-chạy demo: [`https://marlgpusched-aqrbdztuxrscklqgeedht9.streamlit.app/`]
-
+Chạy demo: [Mở ứng dụng GPU Scheduling Demo](https://marlgpusched-aqrbdztuxrscklqgeedht9.streamlit.app/)
+Hiện tại project đã có sẵn policy huấn luyện với seeds 0, 1, 2 để mô phỏng và so sánh trực tiếp trong ứng dụng demo.
 
 ## Cấu trúc
 
