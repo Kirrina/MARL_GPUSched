@@ -60,7 +60,7 @@ def get_philly_jobs(relative_path):
     )
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / local_path.name
-        key = relative_path.removeprefix("workloads/").removeprefix("workload/")
+        key = relative_path.lstrip("/").removeprefix("workloads/").lstrip("/")
         client.download_file(r2["bucket"], key, str(path))
         _, jobs = load_workload(path)
     return jobs
