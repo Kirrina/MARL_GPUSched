@@ -103,7 +103,7 @@ docs/          CLUSTERS, clusters/CUM_0..6, PROGRESS, DECISIONS, NEEDS-SIGNOFF, 
 
 ## Manual
 
-Hướng dẫn đầy đủ để tái tạo workload, train MARL (3 seed), chạy baseline, gộp kết quả và vẽ đồ thị nằm ở **[`docs/MANUAL.md`](docs/MANUAL.md)**. Hiện chưa có quickstart rút gọn; đây là cách chạy lại toàn bộ pipeline. Trước khi chạy lại, xem mục 0 của manual về việc dọn `results/`.
+Hướng dẫn đầy đủ để tái tạo workload, train MARL (3 seed), chạy baseline, gộp kết quả và vẽ đồ thị nằm ở **[`docs/MANUAL.md`](manual.md)**. Hiện chưa có quickstart rút gọn; đây là cách chạy lại toàn bộ pipeline. Trước khi chạy lại, xem mục 0 của manual về việc dọn `results/`.
 
 ## Hướng phát triển
 
